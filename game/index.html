@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAST AIR — The Sinking Porthole Room</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Last Air escape room game">
+  <!-- One room, one frame: gauges (clue) | keypad lock | giant hatch | locker + valve lock -->
+  <svg id="room" viewBox="0 0 1280 480" role="img" aria-label="A sinking submarine room with a giant orange hatch and three locks">
+    <defs>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0b5a73"/><stop offset=".62" stop-color="#073b4c"/><stop offset="1" stop-color="#042a38"/>
+      </linearGradient>
+      <radialGradient id="sea" cx=".42" cy=".34" r=".85">
+        <stop offset="0" stop-color="#8ff3ff"/><stop offset=".55" stop-color="#1599c9"/><stop offset="1" stop-color="#064e78"/>
+      </radialGradient>
+      <radialGradient id="hatchFace" cx=".4" cy=".32" r=".9">
+        <stop offset="0" stop-color="#ffb703"/><stop offset=".58" stop-color="#fb8500"/><stop offset="1" stop-color="#d95d00"/>
+      </radialGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#35d3f4" stop-opacity=".88"/><stop offset="1" stop-color="#046b9e" stop-opacity=".96"/>
+      </linearGradient>
+    </defs>
+
+    <rect width="1280" height="480" fill="url(#wall)"/>
+    <!-- riveted steel plates -->
+    <g stroke="#03222e" stroke-width="5" opacity=".65">
+      <path d="M340 52V416M900 52V416M0 210H340M900 210H1280"/>
+    </g>
+    <g fill="#bfefff" opacity=".8">
+      <circle cx="24" cy="72" r="6"/><circle cx="316" cy="72" r="6"/><circle cx="924" cy="72" r="6"/><circle cx="1256" cy="72" r="6"/>
+      <circle cx="24" cy="392" r="6"/><circle cx="316" cy="392" r="6"/><circle cx="924" cy="392" r="6"/><circle cx="1256" cy="392" r="6"/>
+    </g>
+    <!-- fat pipes across the top -->
+    <path d="M0 66 H1280" stroke="#123f52" stroke-width="30"/>
+    <path d="M0 60 H1280" stroke="#2a9db8" stroke-width="9"/>
+    <g fill="#ffd166" stroke="#402a00" stroke-width="4">
+      <rect x="150" y="46" width="26" height="42" rx="6"/><rect x="600" y="46" width="26" height="42" rx="6"/><rect x="1080" y="46" width="26" height="42" rx="6"/>
+    </g>
+
+    <!-- ============ CLUE IN PLAIN SIGHT: three huge gauges ============ -->
+    <g id="gauges" class="hot" data-label="Gauges — read them left to right" tabindex="0">
+      <rect x="24" y="92" width="300" height="128" rx="18" fill="#fff3d6" stroke="#111" stroke-width="7"/>
+      <text x="174" y="118" class="panelTitle">⚠ READ THE GAUGES</text>
+      <g class="gauge"><circle cx="82" cy="162" r="42" fill="#fff" stroke="#111" stroke-width="6"/>
+        <path d="M82 162 L104 138" stroke="#e63946" stroke-width="8" stroke-linecap="round"/><circle cx="82" cy="162" r="8" fill="#111"/>
+        <text x="82" y="193" class="gaugeWord">AIR</text><text x="82" y="150" class="gaugeNum">4</text></g>
+      <g class="gauge"><circle cx="174" cy="162" r="42" fill="#fff" stroke="#111" stroke-width="6"/>
+        <path d="M174 162 L196 176" stroke="#e63946" stroke-width="8" stroke-linecap="round"/><circle cx="174" cy="162" r="8" fill="#111"/>
+        <text x="174" y="193" class="gaugeWord">DEPTH</text><text x="174" y="150" class="gaugeNum">7</text></g>
+      <g class="gauge"><circle cx="266" cy="162" r="42" fill="#fff" stroke="#111" stroke-width="6"/>
+        <path d="M266 162 L244 142" stroke="#e63946" stroke-width="8" stroke-linecap="round"/><circle cx="266" cy="162" r="8" fill="#111"/>
+        <text x="266" y="193" class="gaugeWord" style="font-size:12px">PRESSURE</text><text x="266" y="150" class="gaugeNum">2</text></g>
+    </g>
+
+    <!-- ============ LOCK 1: keypad ============ -->
+    <g id="keypadPanel" class="hot" data-label="Lock 1 — keypad. Click to punch the gauge code" tabindex="0">
+      <rect x="24" y="232" width="300" height="172" rx="18" fill="#17202b" stroke="#ffd166" stroke-width="7"/>
+      <circle id="lock1Light" cx="56" cy="262" r="15" fill="#ef233c" stroke="#fff" stroke-width="4"/>
+      <text x="190" y="272" class="lockTitle">LOCK 1 · KEYPAD</text>
+      <rect x="52" y="284" width="244" height="42" rx="10" fill="#b8ffd9" stroke="#111" stroke-width="5"/>
+      <text id="keypadReadout" x="174" y="317" class="readout">_ _ _</text>
+      <g class="miniKeys" fill="#f4f6f8" stroke="#111" stroke-width="4">
+        <rect x="58" y="338" width="52" height="44" rx="9"/><rect x="126" y="338" width="52" height="44" rx="9"/><rect x="194" y="338" width="52" height="44" rx="9"/>
+      </g>
+      <text x="84" y="370" class="miniKeyText">4</text><text x="152" y="370" class="miniKeyText">7</text><text x="220" y="370" class="miniKeyText">2</text>
+      <text x="286" y="370" class="clickMe">▸</text>
+    </g>
+
+    <!-- ============ THE GIANT HATCH (the way out) ============ -->
+    <g id="hatch" class="hot" data-label="The escape hatch — it needs the gold key" tabindex="0">
+      <circle cx="620" cy="238" r="176" fill="#123f52" stroke="#021a24" stroke-width="10"/>
+      <g id="hatchDoor">
+        <circle cx="620" cy="238" r="158" fill="url(#hatchFace)" stroke="#5c2b00" stroke-width="9"/>
+        <circle cx="620" cy="238" r="132" fill="none" stroke="#7a3c00" stroke-width="7" stroke-dasharray="4 14"/>
+        <!-- porthole window onto the sea -->
+        <circle cx="620" cy="176" r="62" fill="url(#sea)" stroke="#263238" stroke-width="13"/>
+        <path d="M578 196 q22-20 44 0 q-22 18-44 0Z" fill="#073b4c"/>
+        <path d="M622 196 l24-15 v30Z" fill="#073b4c"/><circle cx="592" cy="192" r="4" fill="#bfefff"/>
+        <g fill="#e8fbff"><circle cx="652" cy="146" r="6"/><circle cx="666" cy="128" r="4"/><circle cx="640" cy="124" r="3"/></g>
+        <!-- ship's wheel -->
+        <g id="wheel" stroke="#263238" stroke-width="15" stroke-linecap="round">
+          <circle cx="620" cy="292" r="56" fill="none"/>
+          <path d="M620 222V362M550 292H690M571 243l98 98M669 243l-98 98"/>
+        </g>
+        <circle cx="620" cy="292" r="19" fill="#ffd166" stroke="#111" stroke-width="6"/>
+      </g>
+      <g id="hatchOpen" style="display:none">
+        <circle cx="620" cy="238" r="158" fill="#dffaff" stroke="#5c2b00" stroke-width="9"/>
+        <path d="M500 380 L620 120 L740 380Z" fill="#fff7ae" opacity=".9"/>
+        <text x="620" y="238" class="openText">OPEN!</text>
+        <text x="620" y="286" class="openSub">DAYLIGHT ↑</text>
+      </g>
+      <!-- LOCK 3 keyhole plate -->
+      <g id="keyhole">
+        <rect x="756" y="286" width="118" height="104" rx="16" fill="#17202b" stroke="#ffd166" stroke-width="7"/>
+        <circle id="lock3Light" cx="782" cy="312" r="13" fill="#ef233c" stroke="#fff" stroke-width="4"/>
+        <text x="828" y="320" class="lockTitleSmall">LOCK 3</text>
+        <circle cx="815" cy="348" r="17" fill="#ffd166" stroke="#111" stroke-width="5"/>
+        <path d="M808 358 h14 l4 15 h-22Z" fill="#ffd166" stroke="#111" stroke-width="3"/>
+        <text x="815" y="387" class="plateWord">GOLD KEY</text>
+      </g>
+    </g>
+
+    <!-- ============ LOCKER (Lock 1 reward: crank) ============ -->
+    <g id="locker" class="hot" data-label="Supply locker — opened by Lock 1" tabindex="0">
+      <rect x="924" y="92" width="156" height="150" rx="16" fill="#2a9d8f" stroke="#042a38" stroke-width="7"/>
+      <rect x="944" y="112" width="116" height="104" rx="12" fill="#073b4c" stroke="#bfefff" stroke-width="5"/>
+      <g id="crankInLocker">
+        <path d="M972 188 h52 M1024 188 v-34" stroke="#ffd166" stroke-width="17" stroke-linecap="round" fill="none"/>
+        <circle cx="1024" cy="146" r="15" fill="#ef233c" stroke="#111" stroke-width="5"/>
+        <circle cx="968" cy="188" r="14" fill="#e9ecef" stroke="#111" stroke-width="5"/>
+      </g>
+      <g id="lockerShut">
+        <rect x="944" y="112" width="116" height="104" rx="12" fill="#21867a"/>
+        <path d="M968 146 v-14 a34 34 0 0 1 68 0 v14" fill="none" stroke="#e9ecef" stroke-width="13"/>
+        <rect x="962" y="146" width="80" height="58" rx="12" fill="#ffd166" stroke="#111" stroke-width="6"/>
+        <circle cx="1002" cy="168" r="10" fill="#111"/><path d="M997 172 h10 l4 20 h-18Z" fill="#111"/>
+      </g>
+      <text id="lockerWord" x="1002" y="234" class="plateWordLight">SEALED</text>
+    </g>
+
+    <!-- depth sign: story + stakes, readable at thumbnail size -->
+    <g>
+      <rect x="1096" y="92" width="160" height="150" rx="16" fill="#ef233c" stroke="#111" stroke-width="7"/>
+      <text x="1176" y="132" class="dangerWord">SINKING!</text>
+      <text x="1176" y="176" class="dangerBig">−87 m</text>
+      <text x="1176" y="212" class="dangerWord">WATER ↑</text>
+    </g>
+
+    <!-- ============ LOCK 2: valve dial (needs crank) ============ -->
+    <g id="valve" class="hot" data-label="Lock 2 — valve dial. Fit the crank, turn the needle into the green" tabindex="0">
+      <rect x="924" y="256" width="332" height="148" rx="18" fill="#17202b" stroke="#ffd166" stroke-width="7"/>
+      <circle id="lock2Light" cx="956" cy="284" r="15" fill="#ef233c" stroke="#fff" stroke-width="4"/>
+      <text x="1106" y="294" class="lockTitle">LOCK 2 · VALVE DIAL</text>
+      <circle cx="1022" cy="352" r="44" fill="#fff3d6" stroke="#111" stroke-width="7"/>
+      <path d="M990 322 A44 44 0 0 1 1054 322" fill="none" stroke="#2ecc71" stroke-width="15"/>
+      <g id="needle"><path d="M1022 352 L1022 316" stroke="#e63946" stroke-width="9" stroke-linecap="round"/></g>
+      <circle cx="1022" cy="352" r="10" fill="#111"/>
+      <text x="1022" y="380" class="dialWord">GREEN=OPEN</text>
+      <!-- the gold key waits behind the valve panel -->
+      <g id="goldKey">
+        <circle cx="1148" cy="338" r="24" fill="none" stroke="#ffd166" stroke-width="13"/>
+        <path d="M1168 354 L1226 398 M1204 382 l16-6 M1218 394 l15-7" stroke="#ffd166" stroke-width="13" stroke-linecap="round" fill="none"/>
+        <text x="1178" y="410" class="plateWordLight">GOLD KEY</text>
+      </g>
+      <g id="valveShut">
+        <rect x="1092" y="314" width="148" height="82" rx="12" fill="#37474f" stroke="#90a4ae" stroke-width="5"/>
+        <text x="1166" y="350" class="plateWordLight">KEY</text>
+        <text x="1166" y="378" class="plateWordLight">INSIDE 🔒</text>
+      </g>
+    </g>
+
+    <!-- rising water -->
+    <g id="flood">
+      <path id="wave" d="M0 404 Q80 386 160 404 T320 404 T480 404 T640 404 T800 404 T960 404 T1120 404 T1280 404 V480 H0Z" fill="url(#water)"/>
+      <g fill="#e8fbff" opacity=".85"><circle cx="180" cy="428" r="7"/><circle cx="520" cy="438" r="5"/><circle cx="860" cy="426" r="8"/><circle cx="1150" cy="440" r="5"/></g>
+    </g>
+  </svg>
+
+  <header id="hud">
+    <div id="title">🌊 LAST AIR <span>— escape the sinking porthole room!</span></div>
+    <div id="air" title="Air left">AIR <b id="clock">5:00</b></div>
+    <button id="hintBtn" type="button">💡 Hint <kbd>H</kbd></button>
+    <button id="restartBtn" type="button">↺ Restart <kbd>R</kbd></button>
+  </header>
+
+  <div id="tooltip" hidden></div>
+
+  <footer id="bar">
+    <div id="inventory" aria-label="Inventory">
+      <span class="invLabel">🎒 FOUND:</span>
+      <div class="slot" id="slot-crank"><span class="slotIcon">🕹️</span><span class="slotName">CRANK</span></div>
+      <div class="slot" id="slot-key"><span class="slotIcon">🗝️</span><span class="slotName">GOLD KEY</span></div>
+      <div class="slot" id="slot-air"><span class="slotIcon">🫧</span><span class="slotName">LAST AIR</span></div>
+    </div>
+    <p id="message" role="status">The hatch is sealed and the water is rising. Three locks stand between you and daylight…</p>
+  </footer>
+
+  <!-- keypad close-up -->
+  <div id="keypadModal" hidden role="dialog" aria-label="Lock 1 keypad">
+    <div class="padCard">
+      <h2>🔢 LOCK 1 · KEYPAD</h2>
+      <p class="padClue">Gauges, left to right: <b>AIR · DEPTH · PRESSURE</b></p>
+      <div id="padDisplay">_ _ _</div>
+      <div id="padKeys"></div>
+      <button id="padClose" type="button">✕ Close <kbd>Esc</kbd></button>
+    </div>
+  </div>
+
+  <div id="endCard" hidden role="dialog" aria-label="Result">
+    <div class="padCard end">
+      <h2 id="endTitle">🎉 YOU ESCAPED!</h2>
+      <p id="endText"></p>
+      <button id="againBtn" type="button">↺ Play again <kbd>R</kbd></button>
+    </div>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

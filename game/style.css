@@ -1,0 +1,72 @@
+/* LAST AIR — bold, thick-outlined, thumbnail-readable. One 1280x480 frame. */
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#02141d;font-family:"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif}
+body{display:grid;place-items:center}
+#stage{position:relative;width:min(1280px,100vw);aspect-ratio:1280/480;background:#073b4c;overflow:hidden;box-shadow:0 18px 60px #000c}
+#room{position:absolute;inset:0;width:100%;height:100%;display:block}
+text{font-family:inherit;font-weight:900;text-anchor:middle;paint-order:stroke}
+.panelTitle{font-size:21px;fill:#7a2b00;letter-spacing:1px}
+.gaugeNum{font-size:30px;fill:#073b4c;stroke:#fff;stroke-width:5}
+.gaugeWord{font-size:15px;fill:#333}
+.lockTitle{font-size:25px;fill:#ffd166;letter-spacing:1px}
+.lockTitleSmall{font-size:19px;fill:#ffd166}
+.readout{font-size:32px;fill:#063;letter-spacing:8px}
+.miniKeyText{font-size:26px;fill:#111}
+.clickMe{font-size:17px;fill:#8ff3ff}
+.plateWord{font-size:15px;fill:#ffd166}
+.plateWordLight{font-size:16px;fill:#e8fbff;stroke:#042a38;stroke-width:3}
+.dangerWord{font-size:23px;fill:#fff;stroke:#7a0010;stroke-width:4}
+.dangerBig{font-size:44px;fill:#ffd166;stroke:#7a0010;stroke-width:5}
+.openText{font-size:58px;fill:#073b4c;stroke:#fff;stroke-width:8}
+.openSub{font-size:26px;fill:#d95d00;stroke:#fff;stroke-width:5}
+.hot{cursor:pointer;outline:none;transition:filter .12s}
+.hot:hover,.hot:focus{filter:brightness(1.18) drop-shadow(0 0 7px #ffd166)}
+/* the next lock pulses so the chain reads even in a still frame */
+@keyframes pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22) drop-shadow(0 0 10px #ffd166)}}
+.hot.next{animation:pulse 1.6s ease-in-out infinite}
+#wheel{transform-origin:620px 292px;transition:transform 1.1s cubic-bezier(.2,.8,.3,1)}
+#needle{transform-origin:1022px 352px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+#wave{animation:bob 2.6s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-7px)}45%{transform:translateX(7px)}70%{transform:translateX(-5px)}90%{transform:translateX(4px)}}
+
+#hud{position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:12px;padding:6px 14px;background:#02141de8;border-bottom:4px solid #ffd166;color:#fff;z-index:5}
+#title{font-size:27px;font-weight:900;letter-spacing:.5px;color:#ffd166;white-space:nowrap}
+#title span{font-size:16px;color:#bfefff;font-weight:700}
+#air{margin-left:auto;font-size:18px;font-weight:900;background:#ef233c;border:3px solid #fff;border-radius:999px;padding:4px 14px;white-space:nowrap}
+#air b{font-size:22px}
+#hud button,#padClose,#againBtn{font:inherit;font-weight:900;font-size:16px;border:3px solid #111;border-radius:999px;padding:6px 14px;background:#ffd166;color:#111;cursor:pointer;box-shadow:0 3px 0 #111}
+#hud button:hover,#padClose:hover,#againBtn:hover{filter:brightness(1.1)}
+kbd{font-size:11px;background:#111;color:#ffd166;border-radius:5px;padding:1px 5px}
+
+#tooltip{position:absolute;z-index:6;pointer-events:none;background:#111e;color:#ffd166;font-weight:900;font-size:16px;border:3px solid #ffd166;border-radius:10px;padding:5px 11px;transform:translate(-50%,-130%);white-space:nowrap}
+
+#bar{position:absolute;left:0;right:0;bottom:0;height:62px;display:flex;align-items:center;gap:16px;padding:6px 14px;background:#02141df2;border-top:4px solid #ffd166;z-index:5}
+#inventory{display:flex;align-items:center;gap:9px}
+.invLabel{color:#8ff3ff;font-weight:900;font-size:17px;white-space:nowrap}
+.slot{display:flex;align-items:center;gap:6px;min-width:128px;justify-content:center;border:3px dashed #5b7c8c;border-radius:12px;padding:5px 9px;color:#5b7c8c;background:#0a2e3d}
+.slotIcon{font-size:23px;filter:grayscale(1);opacity:.35}
+.slotName{font-weight:900;font-size:15px}
+.slot.got{border:3px solid #2ecc71;background:#0d4d2e;color:#d8ffe9;box-shadow:0 0 12px #2ecc7188}
+.slot.got .slotIcon{filter:none;opacity:1}
+.slot.pop{animation:pop .45s}
+@keyframes pop{40%{transform:scale(1.16) rotate(-2deg)}}
+#message{margin:0;color:#fff;font-size:18px;font-weight:700;line-height:1.25}
+
+#keypadModal,#endCard{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:#02141d99}
+#endCard{background:#02141d33}
+#keypadModal[hidden],#endCard[hidden]{display:none}
+.padCard{background:#fff3d6;border:7px solid #111;border-radius:24px;padding:10px 24px;text-align:center;box-shadow:0 16px 0 #0009;max-width:430px}
+.padCard h2{margin:0 0 2px;font-size:27px;color:#073b4c}
+.padClue{margin:0 0 10px;font-size:17px;color:#7a2b00}
+#padDisplay{font-size:36px;font-weight:900;letter-spacing:14px;background:#b8ffd9;border:5px solid #111;border-radius:14px;padding:2px 0 6px;margin-bottom:8px;color:#063}
+#padKeys{display:grid;grid-template-columns:repeat(3,80px);gap:7px;justify-content:center;margin-bottom:9px}
+#padKeys button{font:inherit;font-size:26px;font-weight:900;padding:4px 0;border:4px solid #111;border-radius:14px;background:#fff;cursor:pointer;box-shadow:0 4px 0 #111}
+#padKeys button:hover{background:#ffd166}
+#padKeys button:active{transform:translateY(3px);box-shadow:none}
+.end{background:#dffaff}
+#endText{font-size:21px;font-weight:700;color:#073b4c;line-height:1.4}
+@media (max-width:760px){#title span{display:none}#message{font-size:14px}.slot{min-width:0}.slotName{display:none}}
+
+.dialWord{font-size:13px;fill:#073b4c}
